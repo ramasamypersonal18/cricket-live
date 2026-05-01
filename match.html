@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Match Scorecard – CricLive</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏏</text></svg>" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <a href="index.html" class="back-link">← Back</a>
+        <span class="logo-sep">|</span>
+        🏏 <span>CricLive</span>
+      </div>
+      <div class="header-right">
+        <button id="refreshBtn" class="btn-icon" title="Refresh now">↻</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+    <div id="matchHeader" class="match-header-card"></div>
+    <div id="scorecardTabs" class="tabs hidden"></div>
+    <div id="scorecardContent"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Data powered by <a href="https://www.cricapi.com/" target="_blank">CricAPI</a></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/match.js"></script>
+</body>
+</html>

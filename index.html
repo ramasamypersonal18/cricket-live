@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CricLive – Live Cricket Scores</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏏</text></svg>" />
+</head>
+<body>
+
+  <!-- API KEY MODAL -->
+  <div id="apiModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-icon">🔑</div>
+      <h2>Enter your CricAPI Key</h2>
+      <p>Get a free key at <a href="https://www.cricapi.com/" target="_blank">cricapi.com</a> (100 calls/day free)</p>
+      <input type="text" id="apiKeyInput" placeholder="Paste your API key here..." />
+      <button id="saveKeyBtn" class="btn-primary">Save & Continue</button>
+      <div id="apiKeyError" class="error-msg hidden">⚠️ Please enter a valid API key</div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">🏏 <span>CricLive</span></div>
+      <div class="header-right">
+        <div class="refresh-info">
+          <span class="live-dot"></span>
+          Auto-refresh in <span id="refreshCountdown">30</span>s
+        </div>
+        <button id="refreshBtn" class="btn-icon" title="Refresh now">↻</button>
+        <button id="changeKeyBtn" class="btn-ghost">Change API Key</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="live">
+        <span class="live-dot"></span> Live
+      </button>
+      <button class="tab-btn" data-tab="upcoming">📅 Upcoming</button>
+      <button class="tab-btn" data-tab="recent">🕐 Recent</button>
+    </div>
+
+    <!-- API USAGE BAR -->
+    <div id="apiUsageBar" class="api-usage hidden">
+      <span id="apiUsageText">0 / 100 calls used today</span>
+      <div class="usage-track"><div id="usageFill" class="usage-fill"></div></div>
+    </div>
+
+    <!-- CONTENT PANELS -->
+    <div id="panel-live"    class="tab-panel active"></div>
+    <div id="panel-upcoming" class="tab-panel hidden"></div>
+    <div id="panel-recent"  class="tab-panel hidden"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Data powered by <a href="https://www.cricapi.com/" target="_blank">CricAPI</a> · Built with ❤️ · <a href="https://github.com" target="_blank">GitHub</a></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
